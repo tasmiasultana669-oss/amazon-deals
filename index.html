@@ -113,6 +113,26 @@
   .btn:hover{filter:brightness(1.05)}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
 
+  /* Today's Deals */
+  .deals-section{background:linear-gradient(180deg,#fff7ec,transparent);border-bottom:1px solid var(--border)}
+  .deals-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:22px 0 4px}
+  .deals-head h2{font-size:1.5rem}
+  .deals-head span{color:var(--muted);font-size:.9rem}
+  .see-more{margin-left:auto;background:var(--accent);color:#111;font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:999px;white-space:nowrap;text-decoration:none}
+  .see-more:hover{filter:brightness(1.06)}
+  .deals-row{display:flex;gap:16px;overflow-x:auto;padding:10px 2px 20px;scroll-snap-type:x mandatory}
+  .deals-row::-webkit-scrollbar{height:8px}
+  .deals-row::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+  .deal-card{min-width:188px;max-width:188px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start;transition:.2s;position:relative;box-shadow:var(--shadow)}
+  .deal-card:hover{transform:translateY(-4px)}
+  .deal-card .deal-img{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .deal-card .deal-img img{width:100%;height:100%;object-fit:contain;padding:12px}
+  .deal-badge{position:absolute;top:10px;left:10px;background:#e23b4e;color:#fff;font-weight:800;font-size:.78rem;padding:4px 8px;border-radius:8px}
+  .deal-card .deal-title{font-size:.82rem;font-weight:600;line-height:1.3;padding:8px 12px 0;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .deal-card .deal-price{padding:6px 12px 12px;display:flex;align-items:baseline;gap:6px;margin-top:auto}
+  .deal-card .deal-price .now{font-weight:800;font-size:1.05rem}
+  .deal-card .deal-price .was{color:var(--muted);text-decoration:line-through;font-size:.8rem}
+
   /* Footer */
   footer{border-top:1px solid var(--border);padding:34px 0;color:var(--muted);font-size:.85rem;background:#fff}
   .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -141,11 +161,19 @@
   <div class="wrap">
     <h1>Today's Amazon <span>must-haves</span></h1>
     <p>Great products, great prices — all in one place. Tap any item to shop it on Amazon.</p>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:12px;">As an Amazon Associate, I will earn from qualifying purchases.</p>
     <br>
     <button class="fbshare" onclick="shareFacebook()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
       Share on Facebook
     </button>
+  </div>
+</section>
+
+<section class="deals-section">
+  <div class="wrap">
+    <div class="deals-head"><h2>🔥 Today's Deals</h2><span>Limited-time discounts &amp; special offers</span><a class="see-more" href="deals.html">See all deals →</a></div>
+    <div class="deals-row" id="deals"></div>
   </div>
 </section>
 
@@ -157,303 +185,20 @@
 <footer>
   <div class="wrap foot">
     <div class="disclosure">
-      <strong>Affiliate disclosure:</strong> As an Amazon Associate we earn from qualifying purchases.
+      <strong>Affiliate disclosure:</strong> As an Amazon Associate, I will earn from qualifying purchases.
       Prices and availability are accurate as of the date/time indicated and are subject to change.
     </div>
     <div>© <span id="year"></span> Top Amazon Picks</div>
   </div>
 </footer>
 
+<script src="products.js"></script>
 <script>
 /* =========================================================================
    1) YOUR AMAZON ASSOCIATES TAG
    If a product URL below has no tag, this one is added automatically.
    ========================================================================= */
-const AFFILIATE_TAG = "homeessen02ed-20";
 
-/* Your LIVE website address (once hosted). Used by the Share on Facebook button.
-   Leave empty to share whatever URL the page is currently open at. */
-const SHARE_URL = "https://tinyurl.com/top-amazon-picks";
-
-/* =========================================================================
-   2) YOUR PRODUCTS — add your own here. Copy one block and edit it.
-      title    : product name
-      category : any label (used for the filter buttons)
-      image    : Amazon image URL (right-click product photo → Copy image address)
-      price    : current price (number)
-      was      : original price (number) — delete this line if not on sale
-      rating   : star rating, e.g. 4.6
-      reviews  : number of reviews
-      url      : your affiliate link (SiteStripe link recommended)
-   ========================================================================= */
-const PRODUCTS = [
-
-  { title:"Bentgo Kids Prints Leak-Proof 5-Compartment Lunch Box (Dragons & Knights)", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/81RqoeBKLWL._AC_SL1500_.jpg",
-    price:29.99, rating:4.7, reviews:64267,
-    url:"https://www.amazon.com/dp/B0GVP8YH4T?linkCode=ll2&tag=homeessen02ed-20&linkId=9e855adc1ab7c1e958a782dd418934f0&language=en_US&ref_=as_li_ss_tl" },
-
-  { title:"Bentgo Kids Bento-Style 5-Compartment Leak-Proof Lunch Box (Blue)", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/71cPv+ssXHL._AC_SL1500_.jpg",
-    price:29.99, rating:4.6, reviews:62666,
-    url:"https://www.amazon.com/dp/B00PKNO7LK?linkCode=ll2&tag=homeessen02ed-20&linkId=4ada26641a90635745abd01060b06f4a&language=en_US&ref_=as_li_ss_tl" },
-
-  { title:"Simple Modern Kids 14oz Insulated Water Bottle with Straw (Chloe Floral)", category:"Drinkware",
-    image:"https://m.media-amazon.com/images/I/61DuleaOC4L._AC_SL1500_.jpg",
-    price:19.99, rating:4.5, reviews:12714,
-    url:"https://www.amazon.com/dp/B09XP33QV6" },
-
-  { title:"Simple Modern Disney Princess Kids Backpack 12L (Fletcher Princess Rainbows)", category:"Backpacks",
-    image:"https://m.media-amazon.com/images/I/91S209PdIIL._AC_SL1500_.jpg",
-    price:49.99, rating:4.8, reviews:5588,
-    url:"https://www.amazon.com/dp/B09XFQL45V" },
-
-  { title:"Simple Modern Blippi Kids Backpack 12L (Fletcher Blippi)", category:"Backpacks",
-    image:"https://m.media-amazon.com/images/I/816iTu4eMZL._AC_SL1500_.jpg",
-    price:49.99, rating:4.8, reviews:5588,
-    url:"https://www.amazon.com/dp/B0F2GMG1WK" },
-
-  { title:"Simple Modern Blippi Kids 14oz Insulated Water Bottle with Straw", category:"Drinkware",
-    image:"https://m.media-amazon.com/images/I/51oV+Kh3ImL._AC_SL1500_.jpg",
-    price:19.99, was:22.99, rating:4.5, reviews:12714,
-    url:"https://www.amazon.com/dp/B0CRBZ1VL7" },
-
-  { title:"Bentgo Kids Water Bottle 2-Pack, 15oz, Leak-Proof (Dino Fossils)", category:"Drinkware",
-    image:"https://m.media-amazon.com/images/I/81-kM+ocLkL._AC_SL1500_.jpg",
-    price:26.99, rating:4.2, reviews:5118,
-    url:"https://www.amazon.com/dp/B0BY3KKCZL" },
-
-  { title:"Fiskars 5\" SoftGrip Kids Blunt-Tip Safety Scissors, 3-Pack (Ages 4-7)", category:"School Supplies",
-    image:"https://m.media-amazon.com/images/I/61g4IAhXn8L._AC_SL1500_.jpg",
-    price:8.83, was:9.39, rating:4.8, reviews:2210,
-    url:"https://www.amazon.com/dp/B08C6Q34Q6" },
-
-  { title:"Crayola Crayons, 24 ct (Pack of 2)", category:"School Supplies",
-    image:"https://m.media-amazon.com/images/I/81kR2w5JpyL._AC_SL1500_.jpg",
-    price:7.12, was:8.00, rating:4.8, reviews:12106,
-    url:"https://www.amazon.com/dp/B0096XWNNY" },
-
-  { title:"StiKiddo Personalized Waterproof Name Stamp for Clothing & School Supplies", category:"School Supplies",
-    image:"https://m.media-amazon.com/images/I/81ui0EFHAJL._AC_SL1500_.jpg",
-    price:19.99, rating:4.6, reviews:2623,
-    url:"https://www.amazon.com/dp/B0DJZJZ6NW" },
-
-  { title:"Digital Classroom Timer for Kids, 2-Pack, Large Screen & Magnetic", category:"School Supplies",
-    image:"https://m.media-amazon.com/images/I/61XQzTl8kuL._AC_SL1500_.jpg",
-    price:5.93, was:6.99, rating:4.5, reviews:18997,
-    url:"https://www.amazon.com/dp/B07RPT4LFN" },
-
-  { title:"Beats Solo 4 Wireless On-Ear Headphones, 50-Hr Battery (Metallic Pink)", category:"Electronics",
-    image:"https://m.media-amazon.com/images/I/51kJvfwJSWL._AC_SL1500_.jpg",
-    price:149.99, was:199.99, rating:4.6, reviews:28129,
-    url:"https://www.amazon.com/dp/B0FHLPS8ZF" },
-
-  { title:"Amazon Echo Spot (newest model) Smart Alarm Clock with Alexa (Ocean Blue)", category:"Electronics",
-    image:"https://m.media-amazon.com/images/I/71-xOYa+qrL._AC_SL1500_.jpg",
-    price:79.99, rating:4.6, reviews:44364,
-    url:"https://www.amazon.com/dp/B0BFC8DR7C" },
-
-  { title:"Presto! Ultra-Strong Premium Paper Towels, Flex-a-Size, 12 Rolls", category:"Household",
-    image:"https://m.media-amazon.com/images/I/71YEIXHoTQL._AC_SL1500_.jpg",
-    price:25.48, was:29.98, rating:4.6, reviews:115353,
-    url:"https://www.amazon.com/dp/B074CR89QG" },
-
-{ title:"Dawn Ultra Dish Soap Refill Jug, Original Blue, 51.5oz (Pack of 2)", category:"Household",
-    image:"https://m.media-amazon.com/images/I/81AD4-kpG1L._AC_SL1500_.jpg",
-    price:13.47, was:15.85, rating:4.8, reviews:121846,
-    url:"https://www.amazon.com/dp/B0G35JJHW2" },
-
-  { title:"Kleenex Ultra Soft Facial Tissues, 8 Cube Boxes (80 Tissues per Box)", category:"Household",
-    image:"https://m.media-amazon.com/images/I/81rOPPxAokL._AC_SY300_SX300_QL70_ML2_.jpg",
-    price:16.97, was:18.05, rating:4.8, reviews:30497,
-    url:"https://www.amazon.com/dp/B0CTD36YKK" },
-
-  { title:"Lazebox Coasters, Set of 8, 4-Inch, Non-Slip & Absorbent (Coffee)", category:"Home",
-    image:"https://m.media-amazon.com/images/I/81Tl+Yn20LL._AC_SL1500_.jpg",
-    price:7.99, rating:4.7, reviews:2151,
-    url:"https://www.amazon.com/dp/B0CG9NWJYZ" },
-
-  { title:"Similove Kids Bento Lunch Box Set with Insulated Jar, Bottle & Bag (Dinosaur)", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/7134kanxhNL._AC_SL1500_.jpg",
-    price:41.39, was:45.99, rating:4.8, reviews:29,
-    url:"https://www.amazon.com/dp/B0GYRGBRJ1" },
-
-  { title:"wet n wild Color Icon Cream Eyeliner/Eyeshadow Multi-Stick (Brown Sugar)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/81OWU2iKxUL._SL1500_.jpg",
-    price:1.94, was:4.97, rating:4.3, reviews:16787,
-    url:"https://www.amazon.com/dp/B0CQNQ7WL2" },
-
-  { title:"wet n wild MegaGlo Makeup Stick (When the Nude Strikes)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/81fXsZibRsL._SL1500_.jpg",
-    price:4.99, rating:4.3, reviews:40446,
-    url:"https://www.amazon.com/dp/B01MY1EWK1" },
-
-  { title:"e.l.f. Monochromatic Multi Stick for Eyes, Lips & Cheeks (Glistening Peach)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/61UIOqEnGkL._SL1500_.jpg",
-    price:5.00, was:6.02, rating:4.4, reviews:97465,
-    url:"https://www.amazon.com/dp/B07MWTH3BY" },
-
-  { title:"e.l.f. Sheer For It Blush Tint, Lip & Cheek (Left On Red)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/61zfdLrZa7L._SL1500_.jpg",
-    price:5.00, was:6.02, rating:4.4, reviews:9273,
-    url:"https://www.amazon.com/dp/B0F3J7LLBR" },
-
-  { title:"NOONI Korean Lip Oil, Plumping & Hydrating Tinted Gloss (Appleginseng)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/51heIfXEDfL._SL1000_.jpg",
-    price:12.00, was:15.00, rating:4.0, reviews:25281,
-    url:"https://www.amazon.com/dp/B0CKF5SX1M" },
-
-  { title:"SACHEU STAY-N Peel-Off Lip Stain, Longwear Lip Tint (p-INKED)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/51JCDXnWOOL._SX679_.jpg",
-    price:9.80, was:14.00, rating:4.0, reviews:22283,
-    url:"https://www.amazon.com/dp/B0BVPNQW1C" },
-
-  { title:"Maelove The Glow Maker Vitamin C Serum, 1 fl oz", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/71SIvRF+R0L._SL1500_.jpg",
-    price:39.90, rating:4.4, reviews:1229,
-    url:"https://www.amazon.com/dp/B0CWN226NC" },
-
-  { title:"Florence Vitamin C Serum for Face with Hyaluronic Acid, 2 fl oz", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/71lQZ8qaBeL._SL1254_.jpg",
-    price:13.99, rating:4.4, reviews:132220,
-    url:"https://www.amazon.com/dp/B076611KCY" },
-
-  { title:"TruSkin Brightening Vitamin C Serum for Face, 1 fl oz", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/710g6-+-UeL._SL1500_.jpg",
-    price:19.99, rating:4.4, reviews:156237,
-    url:"https://www.amazon.com/dp/B01M4MCUAF" },
-
-  { title:"Touchland Juicy Trio Hydrating Hand Sanitizer Spray Set, Travel Size", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/81fieBquBpL._SL1500_.jpg",
-    price:30.00, rating:4.8, reviews:14079,
-    url:"https://www.amazon.com/dp/B09YT2H35S" },
-
-  { title:"grace & stella Under-Eye Patches for Puffy Eyes & Dark Circles (24 Pairs, Gold)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/71ctIB+-LxL._SL1500_.jpg",
-    price:23.95, rating:4.4, reviews:46830,
-    url:"https://www.amazon.com/dp/B014E2D6BY" },
-
-  { title:"Wavytalk 1.5\" Thermal Round Brush, Blowout Boost, Ionic Ceramic (Sakura Pink)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/61QfCr+64wL._AC_SL1500_.jpg",
-    price:49.99, was:69.43, rating:4.2, reviews:5901,
-    url:"https://www.amazon.com/dp/B0CQSNXLJR" },
-
-  { title:"REVLON One-Step Volumizer Hair Dryer & Styler (Black)", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/61SrWfdHa1L._AC_SL1500_.jpg",
-    price:41.97, was:49.96, rating:4.6, reviews:352160,
-    url:"https://www.amazon.com/dp/B01LSUQSB0" },
-
-  { title:"Remington Shine Therapy 2\" Flat Iron with Argan Oil & Keratin", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/71ba-dkYuYL._SL1500_.jpg",
-    price:39.99, rating:4.6, reviews:28849,
-    url:"https://www.amazon.com/dp/B09RTLFV3F" },
-
-  { title:"Mielle Organics Rosemary & Mint Strengthening Hair Oil, 2 oz", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/61JBgQvsWtL._SL1500_.jpg",
-    price:9.94, rating:4.5, reviews:122269,
-    url:"https://www.amazon.com/dp/B07N7PK9QK" },
-
-  { title:"Bio-Oil Skincare Body Oil Serum for Scars & Stretch Marks, 4.2 oz", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/616kC3A3jwL._SL1500_.jpg",
-    price:20.97, was:23.56, rating:4.6, reviews:179647,
-    url:"https://www.amazon.com/dp/B004AI97MA" },
-
-  { title:"Kate Blanc Organic Castor Oil for Hair, Lashes, Face & Skin, 2 oz", category:"Beauty",
-    image:"https://m.media-amazon.com/images/I/71-G98dVRsL._SL1500_.jpg",
-    price:9.99, rating:4.5, reviews:118125,
-    url:"https://www.amazon.com/dp/B01NALN8Q9" },
-
-  { title:"LUMIFY Eye Drops, Redness Reliever, 0.25 fl oz", category:"Health",
-    image:"https://m.media-amazon.com/images/I/81o2uPIU2RL._AC_SL1500_.jpg",
-    price:18.99, was:22.08, rating:4.8, reviews:69872,
-    url:"https://www.amazon.com/dp/B07BVYZL88" },
-
-  { title:"Biotrue Multi-Purpose Contact Lens Solution, 10 fl oz (Pack of 2)", category:"Health",
-    image:"https://m.media-amazon.com/images/I/81NPt2aVM8L._AC_SL1500_.jpg",
-    price:18.99, rating:4.9, reviews:37938,
-    url:"https://www.amazon.com/dp/B003H03SDQ" },
-
-  { title:"Umite Chef 26-PC Stainless Steel Mixing Bowls w/ Airtight Lids & Gadgets (Khaki)", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/71qSOq9842L._AC_SL1500_.jpg",
-    price:35.99, was:46.14, rating:4.8, reviews:4964,
-    url:"https://www.amazon.com/dp/B0BWHJ1FNK" },
-
-  { title:"BESTZMWK 35-PC Silicone & Wood Kitchen Utensils Cooking Set", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/71yxPx0ekLS._AC_SL1500_.jpg",
-    price:39.99, was:43.00, rating:4.5, reviews:5223,
-    url:"https://www.amazon.com/dp/B094PTSRP9" },
-
-  { title:"Mooues 9-Piece Natural Teak Wooden Kitchen Utensil Set with Holder", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/812yZEtJwQL._AC_SL1500_.jpg",
-    price:27.99, was:35.43, rating:4.7, reviews:6703,
-    url:"https://www.amazon.com/dp/B09PTDL11W" },
-
-  { title:"Royal Craft Wood Bamboo Cutting Board Set with Juice Groove (3 Pcs)", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/81v+bK+HrrL._AC_SL1500_.jpg",
-    price:29.97, was:59.94, rating:4.5, reviews:54009,
-    url:"https://www.amazon.com/dp/B0GWNK6DX9" },
-
-  { title:"HULISEN Stainless Steel Flour Duster/Sifter with Spring-Press Handle", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/71vUpgwjpaL._AC_SL1500_.jpg",
-    price:6.29, was:7.96, rating:4.8, reviews:5401,
-    url:"https://www.amazon.com/dp/B08GPLXCKZ" },
-
-  { title:"Fullstar 4-in-1 Vegetable Chopper & Spiralizer with Container (White)", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/81GZZyozv-L._AC_SL1500_.jpg",
-    price:23.73, was:50.49, rating:4.5, reviews:95400,
-    url:"https://www.amazon.com/dp/B0764HS4SL" },
-
-  { title:"Hamilton Beach 3-Cup Electric Vegetable Chopper & Mini Food Processor", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/71yhvgRx6HL._AC_SL1500_.jpg",
-    price:21.75, was:25.00, rating:4.6, reviews:36834,
-    url:"https://www.amazon.com/dp/B06Y2GZWCJ" },
-
-  { title:"CAKETIME 12-Cup Silicone Muffin/Cupcake Pan, Nonstick", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/712Q9m6rZaL._AC_SL1500_.jpg",
-    price:11.99, was:13.94, rating:4.6, reviews:18148,
-    url:"https://www.amazon.com/dp/B09T2L4RSN" },
-
-  { title:"Caperci Natural Cupcake Liners, 500 Count, Grease-Proof", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/71IGV4uXrqL._AC_SL1024_.jpg",
-    price:6.99, was:9.99, rating:4.5, reviews:12565,
-    url:"https://www.amazon.com/dp/B08FSSP2N2" },
-
-  { title:"Superbaking Sourdough Starter Kit with 9\" Banneton Proofing Basket", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/91Bx+YTc0eL._AC_SL1500_.jpg",
-    price:27.97, was:34.96, rating:4.7, reviews:7435,
-    url:"https://www.amazon.com/dp/B0FPMM3Z85" },
-
-  { title:"Cultures for Health San Francisco Sourdough Starter Culture", category:"Kitchen",
-    image:"https://m.media-amazon.com/images/I/71R47m0Gh0L._SL1500_.jpg",
-    price:10.88, rating:3.8, reviews:11208,
-    url:"https://www.amazon.com/dp/B00YVE3076" },
-
-  { title:"Dirty Labs Bio Enzyme Laundry Booster, Scent-Free, 48 Loads", category:"Household",
-    image:"https://m.media-amazon.com/images/I/718AQRAdPEL._AC_SL1500_.jpg",
-    price:22.00, rating:4.6, reviews:2552,
-    url:"https://www.amazon.com/dp/B09MSP7M5Y" },
-
-  { title:"Earth Breeze Laundry Detergent Sheets, Fragrance-Free, 180 Loads", category:"Household",
-    image:"https://m.media-amazon.com/images/I/81gL1tD+g5L._AC_SL1500_.jpg",
-    price:39.99, rating:4.4, reviews:103468,
-    url:"https://www.amazon.com/dp/B09Q1LNBMM" },
-
-  { title:"The Clean People Laundry Detergent Sheets, Fresh Scent, 96 Pack", category:"Household",
-    image:"https://m.media-amazon.com/images/I/71TIiWvyXvL._AC_SL1500_.jpg",
-    price:33.00, rating:4.5, reviews:32382,
-    url:"https://www.amazon.com/dp/B095J6TRBQ" },
-
-  { title:"Seventh Generation Laundry Detergent, Fresh Scent, 40 oz (53 Loads)", category:"Household",
-    image:"https://m.media-amazon.com/images/I/81Wd8pMeO9L._AC_SL1500_.jpg",
-    price:16.06, rating:4.6, reviews:21247,
-    url:"https://www.amazon.com/dp/B0G62CKXR5" },
-
-  // ------- Copy the block above to add more products ↑ -------
-  // { title:"Product name", category:"Home",
-  //   image:"IMAGE_URL", price:19.99, was:34.99, rating:4.6, reviews:1200,
-  //   url:"YOUR_AFFILIATE_LINK" },
-
-];
 
 /* ===== Rendering (no need to edit below) ===== */
 const grid = document.getElementById('grid');
@@ -513,10 +258,27 @@ function shareFacebook(){
   window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url),"_blank","width=640,height=560");
 }
 
+function renderDeals(){
+  const dealsEl=document.getElementById('deals');
+  const sec=document.querySelector('.deals-section');
+  const list=PRODUCTS.filter(p=>p.was&&p.was>p.price).sort((a,b)=>discount(b)-discount(a));
+  if(!list.length){ if(sec) sec.style.display='none'; return; }
+  dealsEl.innerHTML=list.slice(0,4).map(p=>{
+    const d=discount(p);
+    return `<a class="deal-card" href="${withTag(p.url)}" target="_blank" rel="nofollow noopener sponsored">
+      <div class="deal-badge">-${d}%</div>
+      <div class="deal-img"><img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.style.opacity=.3"></div>
+      <div class="deal-title">${p.title}</div>
+      <div class="deal-price"><span class="now">${money(p.price)}</span><span class="was">${money(p.was)}</span></div>
+    </a>`;
+  }).join("");
+}
+
 searchInput.addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
 document.getElementById('year').textContent=new Date().getFullYear();
 buildFilters();
 render();
+renderDeals();
 </script>
 </body>
 </html>
