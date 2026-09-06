@@ -18,6 +18,57 @@ const SHARE_URL = "https://tinyurl.com/top-amazon-picks";
    ========================================================================= */
 const PRODUCTS = [
 
+   { title:"Nuwave Bravo 30 QT Smart Air Fryer Toaster Oven, 2026 New Convection System | 3X Faster & More Even, 90% Less Oil, 12-in-1 Easy Cook, 50°-500°F, Brushed Stainless Steel", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/81UDiz1iWPL._AC_SX679_.jpg",
+        price:219.99, rating:4.4, reviews:6966,
+        url:"https://www.amazon.com/dp/B00IXBMS6M?tag=homeessen02ed-20" },
+
+   { title:"Nuwave Bravo XL Air Fryer Toaster Smart Oven, Countertop Grill/Griddle | 30-Qt XL Capacity, 50F-500F Adjustable in 5F Increments, Integrated Smart Thermometer", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/815Uo6JUFKL._SX522_.jpg",
+        price:249.99, rating:4.3, reviews:4984,
+        url:"https://www.amazon.com/dp/B00IXBNUDW?tag=homeessen02ed-20" },
+
+   { title:"Micyples Stainless Steel Oil Sprayer for Cooking, Olive Oil Mister for Air Fryer, Fat Reduction Oil Control Spray Pot, 6.35oz", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/71hdPX7FGWL._AC_SX679_.jpg",
+        price:14.88, rating:3.8, reviews:456,
+        url:"https://www.amazon.com/dp/B0BYDC4RLD?tag=homeessen02ed-20" },
+
+   { title:"Air Fryer Magnets for Parchment Paper, 12-Pack Silicone Magnetic Buckles | Keeps Liners Secure in Metal Baskets", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/81xl9AHInYL._AC_SX679_.jpg",
+        price:11.72, rating:4.4, reviews:224,
+        url:"https://www.amazon.com/dp/B0F23R15QV?tag=homeessen02ed-20" },
+
+   { title:"Air Fryer Liners Disposable, 125Pcs Unbleached Parchment Paper, 8\" Square Non-Stick Sheets for 5-8 QT Baskets", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/71nGQA9G38L._AC_SX679_.jpg",
+        price:14.99, rating:4.6, reviews:3,
+        url:"https://www.amazon.com/dp/B0GMGJ23LK?tag=homeessen02ed-20" },
+
+   { title:"FLANCCI Air Fryer Liners Square Parchment Paper, Set of 100, 8.5 Inches, Disposable Non-Stick Sheets for Baking", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/61fFRGkhQUL._AC_SX679_.jpg",
+        price:5.99, was:12.99, rating:4.2, reviews:524,
+        url:"https://www.amazon.com/dp/B09VKVVPVX?tag=homeessen02ed-20" },
+
+   { title:"TRU 4-Quart Digital Air Fryer by Select Brands - Family Size, One-Touch Control, 8 Presets, Nonstick Pot & Crisping Tray, Matte Gray", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/71L695UaEVL._AC_SX679_.jpg",
+        price:74.99, rating:0, reviews:0,
+        url:"https://www.amazon.com/dp/B0FZWXJZ7K?tag=homeessen02ed-20" },
+
+   { title:"Naked Kitchen 20-Piece Food Storage Containers with Lids – Stackable BPA-Free Borosilicate Glass Pantry Containers, Black", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/912bL4IRefL._AC_SX679_.jpg",
+        price:79.99, rating:4.5, reviews:45,
+        url:"https://www.amazon.com/dp/B0H13HSS7V?tag=homeessen02ed-20" },
+
+   { title:"Handisen Rotating Spice Rack Organizer for Cabinet, 20 Jars, Spinning Spice Rack for Kitchen Countertop, Black", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/61S0K2CsfJL._AC_SX679_.jpg",
+        price:32.99, rating:4.7, reviews:468,
+        url:"https://www.amazon.com/dp/B09TXNNYHD?tag=homeessen02ed-20" },
+
+   { title:"Cididu Rotating Coffee Syrup Organizer, 7 Bottles | Turntable Lazy Susan Rack Stand for Coffee Bar Station, Countertop", category:"Kitchen",
+        image:"https://m.media-amazon.com/images/I/719fJ5VCMxL._AC_SX679_.jpg",
+        price:24.99, rating:4.6, reviews:63,
+        url:"https://www.amazon.com/dp/B0D12S3BGT?tag=homeessen02ed-20" },
+   
+
   { title:"Bentgo Kids Prints Leak-Proof 5-Compartment Lunch Box (Dragons & Knights)", category:"Kitchen",
     image:"https://m.media-amazon.com/images/I/81RqoeBKLWL._AC_SL1500_.jpg",
     price:29.99, rating:4.7, reviews:64267,
